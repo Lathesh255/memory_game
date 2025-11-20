@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Memory Game</h1>
+   <button id="start-game">Start Game</button>
+   <button id="stop-game" style="display:none;">Stop Game</button>
+   <button id="restart" style="display:none;">Restart Game</button>
+   
+
+
+  <!-- ✅ Only ONE game board -->
+  <div id="game-board" class="board"></div>
+
+  <div id="leaderboard"></div>
+
+  <div id="score-submit" style="display: none;">
+    <h3>Congratulations!</h3>
+    <p>Your time: <span id="finalTime"></span> seconds</p>
+    <input type="text" id="playerName" placeholder="Enter your name" />
+    <button id="submitScore">Submit Score</button>
+  </div>
+
+  <div id="timer">Time: 0s</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

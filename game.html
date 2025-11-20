@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Memory Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Memory Game</h1>
+
+    <!-- Login Form -->
+    <div id="login-form" class="form-box">
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Username" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <p>Don't have an account? <a href="#" onclick="toggleForm()">Sign up</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="form-box" style="display: none;">
+      <h2>Sign Up</h2>
+      <input type="text" id="signup-username" placeholder="Username" />
+      <input type="password" id="signup-password" placeholder="Password" />
+      <button onclick="signup()">Sign Up</button>
+      <p>Already have an account? <a href="#" onclick="toggleForm()">Login</a></p>
+    </div>
+  </div>
+   <script>
+  if (!localStorage.getItem('user')) {
+    window.location.href = "index.html";
+  }
+</script>
+
+  <script>
+    function toggleForm() {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      if (loginForm.style.display === 'none') {
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+      } else {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+      }
+    }
+
+    function login() {
+      const user = document.getElementById('login-username').value;
+      const pass = document.getElementById('login-password').value;
+      if (user === '' || pass === '') {
+        alert("Please enter username and password.");
+        return;
+      }
+
+      // In real app, send credentials to backend
+      // For now, simulate login
+      localStorage.setItem('user', user);
+      window.location.href = "game.html";
+    }
+
+    function signup() {
+      const user = document.getElementById('signup-username').value;
+      const pass = document.getElementById('signup-password').value;
+      if (user === '' || pass === '') {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      // In real app, save user to backend
+      alert("Sign-up successful. Please login.");
+      toggleForm();
+    }
+  </script>
+</body>
+</html>

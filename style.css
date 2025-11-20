@@ -1,0 +1,230 @@
+/* style.css */
+
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f8fa;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  h1 {
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #222;
+  }
+  
+  /* Buttons */
+  button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 8px 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  button:disabled {
+    background-color: #9bb7d4;
+    cursor: not-allowed;
+  }
+  
+  /* Game Board Grid */
+  #game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    grid-gap: 15px;
+    justify-content: center;
+    margin: 25px auto 40px;
+    max-width: 360px;
+    min-height: 130px;
+  }
+  
+  /* Card styles */
+  .card {
+    width: 80px;
+    height: 110px;
+    perspective: 600px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+  
+  .card > div {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    position: absolute;
+    top: 0; left: 0;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.5s;
+  }
+  
+  .front {
+    background-color: #fff;
+    color: #007bff;
+    border: 2px solid #007bff;
+    font-weight: 700;
+    transform: rotateY(180deg);
+  }
+  
+  .back {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+  }
+  
+  .card.flipped .front {
+    transform: rotateY(0deg);
+  }
+  
+  .card.flipped .back {
+    transform: rotateY(180deg);
+  }
+  
+  /* Timer */
+  #timer {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #555;
+  }
+  
+  /* Leaderboard */
+  #leaderboard {
+    width: 320px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    text-align: left;
+  }
+  
+  #leaderboard h2 {
+    color: #007bff;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  
+  #leaderboard ol {
+    padding-left: 20px;
+  }
+  
+  #leaderboard li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+  }
+  
+  /* Score submission */
+  #score-submit {
+    width: 320px;
+    background-color: #e6ffea;
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    padding: 20px 15px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  
+  #score-submit h3 {
+    color: #28a745;
+    margin-bottom: 12px;
+  }
+  
+  #score-submit p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  
+  #score-submit input[type="text"] {
+    width: 65%;
+    padding: 8px 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+    box-sizing: border-box;
+  }
+  
+  #score-submit button {
+    background-color: #28a745;
+    padding: 9px 20px;
+    font-weight: 600;
+  }
+  
+  #score-submit button:hover {
+    background-color: #1e7e34;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    text-align: center;
+    padding: 50px;
+  }
+  
+  .auth-container {
+    background: white;
+    padding: 30px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+  }
+  
+  .form-box {
+    margin-top: 20px;
+  }
+  
+  input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #45a049;
+  }
+  
+  a {
+    color: blue;
+    cursor: pointer;
+  }
